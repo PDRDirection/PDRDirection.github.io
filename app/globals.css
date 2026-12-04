@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafafa;
+  --foreground: #09090b;
+  --card: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --font-sans: var(--font-space-grotesk);
+  --font-heading: var(--font-archivo);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #09090b;
+    --foreground: #fafafa;
+    --card: #18181b;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-space-grotesk), "PingFang SC", "Microsoft YaHei",
+    system-ui, sans-serif;
+}
+
+.bg-grid {
+  background-image: linear-gradient(
+      to right,
+      rgb(9 9 9 / 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(9 9 9 / 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .bg-grid {
+    background-image: linear-gradient(
+        to right,
+        rgb(250 250 250 / 0.05) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgb(250 250 250 / 0.05) 1px, transparent 1px);
+  }
+}
