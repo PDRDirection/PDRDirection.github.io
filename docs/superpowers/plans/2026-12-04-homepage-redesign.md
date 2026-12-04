@@ -134,20 +134,20 @@ test("blend 将半透明色合成到背景上", () => { /* rgba(96,165,250,0.12)
 
 **Files:**
 - Modify: `next.config.ts`
-- Create: `mdx-components.tsx`（根级，必需）, `scripts/smoke-mdx/page.mdx`（临时，验证后删除）
+- Create: `mdx-components.tsx`（根级，必需）, `app/smoke/page.mdx`（临时，验证后删除）
 
 **Interfaces:**
 - `next.config.ts`：`output: "export"`、`images: { unoptimized: true }`、保留脚手架的 `turbopack.rules["*.css"]`、移除 `cacheComponents` 与 `partialPrefetching`、`export default withMDX(nextConfig)`。
-- MDX 插件（Turbopack 下必须用字符串）：`remarkPlugins: ["remark-gfm"]`，`rehypePlugins: ["rehype-slug", ["@shikijs/rehype", { themes: { light: "github-light", dark: "github-dark" }, defaultColor: false }]]`。
+- MDX 插件（Turbopack 下必须用字符串）：`remarkPlugins: ["remark-gfm", "remark-frontmatter"]`（后者只负责识别 frontmatter 并把它排除在渲染结果之外；frontmatter 数据由加载器用 gray-matter 解析），`rehypePlugins: ["rehype-slug", ["@shikijs/rehype", { themes: { light: "github-light", dark: "github-dark" }, defaultColor: false }]]`。
 
 - [ ] **Step 1: 安装内容依赖**
 
-Run: `npm.cmd install @next/mdx@16.4.5 @mdx-js/loader@3.1.1 @mdx-js/react@3.1.1 @types/mdx@2.0.14 gray-matter@4.0.3 remark-gfm@4.0.1 rehype-slug@6.0.0 @shikijs/rehype@4.6.0 unified@11.0.5 remark-parse@11.0.0 remark-mdx@3.1.1 github-slugger@2.0.0`
+Run: `npm.cmd install @next/mdx@16.4.5 @mdx-js/loader@3.1.1 @mdx-js/react@3.1.1 gray-matter@4.0.3 remark-gfm@4.0.1 remark-frontmatter rehype-slug@6.0.0 @shikijs/rehype@4.6.0 unified@11.0.5 remark-parse@11.0.0 remark-mdx@3.1.1 github-slugger@2.0.0`，再 `npm.cmd install -D @types/mdx@2.0.14`（类型包放 devDependencies）
 - [ ] **Step 2: 改写 `next.config.ts`；创建 `mdx-components.tsx`**（暂时 `export function useMDXComponents() { return {}; }`）
 - [ ] **Step 3: 冒烟验证**：把一个含 ```` ```ts ```` 代码块、表格、`## 标题` 的临时 MDX 放进 `app/smoke/page.mdx`（需临时把 `pageExtensions` 加上 `"mdx"`，验证后还原）
 
 Run: `npm.cmd run build`
-Expected: `out/smoke.html` 存在；其中代码块带 `class="shiki"` 与 `--shiki-light` / `--shiki-dark` 变量；标题带 `id`；表格正常。
+Expected: `out/smoke.html` 存在；其中代码块带 `class="shiki"` 与 `--shiki-light` / `--shiki-dark` 变量；标题带 `id`；表格正常；文件开头的 YAML frontmatter 的键与值不出现在 HTML 中。
 - [ ] **Step 4: 删除临时文件并还原 `pageExtensions`**；再跑一次 `npm.cmd run build`，确认 `out/index.html` 存在
 - [ ] **Step 5: 若 Step 3 中 Shiki 在 Turbopack 下失败**（模块解析 / wasm 报错）：从配置中移除 `@shikijs/rehype`，在 Task 20 改用 `next-mdx-remote/rsc` 的 `compileMDX`（插件以函数传入），并把该决定记入测试报告。
 - [ ] **Step 6: Commit** — `build: static export with mdx pipeline`

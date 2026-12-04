@@ -253,7 +253,7 @@ interface Download {
 
 **内容加载与校验**
 
-- 服务端专用模块（`lib/guides.ts` 等）在构建期用 Node `fs` 读取 `content/guides/*.mdx`，用 `gray-matter` 解析 frontmatter；正文通过 `@next/mdx` 动态导入渲染。
+- 服务端专用模块（`lib/guides.ts` 等）在构建期用 Node `fs` 读取 `content/guides/*.mdx`，用 `gray-matter` 解析 frontmatter；正文通过 `@next/mdx` 动态导入渲染。MDX 管线用 `remark-frontmatter` 识别 frontmatter 并把它排除在渲染结果之外（frontmatter 数据只来自 gray-matter）——没有它，frontmatter 会被当成正文渲染出来。
 - 手写类型守卫 + 单元测试，不引入额外校验依赖；任何不合规内容**使构建失败**并给出明确错误信息（文件名 + 字段）。
 - 校验项：必填字段、`type` 枚举、日期格式、`category` 必须存在于 `categories.ts`、`related` 的 slug 必须存在、slug 不重复、站内下载路径的文件必须真实存在于 `public/`、`resumeUrl` 指向的文件存在。
 
@@ -312,7 +312,7 @@ lib/          内容加载、校验、筛选、阅读时长、日期格式化、
 - `next.config.ts`：改为 `output: 'export'`、`images.unoptimized: true`、接入 `@next/mdx`（Turbopack 字符串插件配置）、`remark-gfm` 与标题锚点插件；**移除 `cacheComponents` 与 `partialPrefetching`**（纯静态站点不需要，且会限制渲染期读取时间等）。
 - 新增 `mdx-components.tsx`（根级，必需）。
 - 新增依赖：
-  - 内容：`@next/mdx`、`@mdx-js/loader`、`@mdx-js/react`、`@types/mdx`、`gray-matter`、`remark-gfm`、`rehype-slug`、代码高亮方案（Shiki 系）
+  - 内容：`@next/mdx`、`@mdx-js/loader`、`@mdx-js/react`、`@types/mdx`、`gray-matter`、`remark-gfm`、`remark-frontmatter`、`rehype-slug`、代码高亮方案（Shiki 系，已验证 `@shikijs/rehype` 在 Turbopack 下可用）
   - 测试：`vitest`、`@testing-library/react`、`@testing-library/dom`、`@testing-library/jest-dom`、`@vitejs/plugin-react`、`jsdom`、`vite-tsconfig-paths`、`@vitest/coverage-v8`
 - `.gitignore` 追加 `.superpowers/`、`coverage/`。**`.superpowers/` 必须在基线提交之前加入**（内含本地会话 token）。
 
