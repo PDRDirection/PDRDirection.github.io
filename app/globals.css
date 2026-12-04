@@ -1,51 +1,80 @@
 @import "tailwindcss";
 
-:root {
-  --background: #fafafa;
-  --foreground: #09090b;
-  --card: #ffffff;
-}
+/* 深色模式基于 <html class="dark">，不跟随系统：三态切换由主题开关负责 */
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --font-sans: var(--font-space-grotesk);
-  --font-heading: var(--font-archivo);
-}
-
-@media (prefers-color-scheme: dark) {
+/* 设计令牌（spec §6.1）。组件只引用语义类名，不要写死色值。
+   文字 / 底色组合的 WCAG 对比度由 lib/test_contrast.test.ts 守护。 */
+@layer base {
   :root {
+    --background: #ffffff;
+    --surface: #f9fafb;
+    --foreground: #111827;
+    --foreground-secondary: #4b5563;
+    --foreground-muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --success: #047857;
+    --success-soft: #ecfdf5;
+  }
+
+  /* 深色主题的两个柔和底色是半透明的，实际显示在页面底色 --background 之上 */
+  .dark {
     --background: #09090b;
+    --surface: #18181b;
     --foreground: #fafafa;
-    --card: #18181b;
+    --foreground-secondary: #d4d4d8;
+    --foreground-muted: #a1a1aa;
+    --border: #27272a;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96,165,250,0.12);
+    --success: #6ee7b7;
+    --success-soft: rgba(110,231,183,0.12);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-space-grotesk), "PingFang SC", "Microsoft YaHei",
-    system-ui, sans-serif;
+/* 把令牌暴露为 Tailwind 工具类（bg-background、text-accent …）。
+   字体此处只定义系统回退栈，网络字体由后续任务接到前面。 */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+
+  --font-sans: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-heading: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 
-.bg-grid {
-  background-image: linear-gradient(
-      to right,
-      rgb(9 9 9 / 0.045) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgb(9 9 9 / 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
+/* 统一的键盘焦点样式：所有可交互元素都必须加 focus-ring */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  .bg-grid {
-    background-image: linear-gradient(
-        to right,
-        rgb(250 250 250 / 0.05) 1px,
-        transparent 1px
-      ),
-      linear-gradient(to bottom, rgb(250 250 250 / 0.05) 1px, transparent 1px);
+/* 尊重"减少动态效果"的系统偏好：把过渡与动画缩短到肉眼不可见，而不是设为 none——
+   这样依赖 transitionend / animationend 的逻辑仍然会触发 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
