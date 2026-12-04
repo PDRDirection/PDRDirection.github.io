@@ -54,7 +54,7 @@ lib/
 components/
   layout/  ui/  home/  guides/  mdx/
 scripts/check-internal-links.mjs
-test/setup.ts   vitest.config.ts   mdx-components.tsx
+test/setup.ts   vitest.config.mts   mdx-components.tsx
 .github/workflows/ci.yml
 docs/  USER_GUIDE.md  BEST_PRACTICES.md  reports/
 ```
@@ -83,21 +83,21 @@ Expected: `git log --oneline` 显示 1 条提交；`git tag` 列出 `v0-legacy`�
 
 **Files:**
 - Modify: `package.json`（scripts、devDependencies）
-- Create: `vitest.config.ts`, `test/setup.ts`, `test/test_smoke.test.ts`
+- Create: `vitest.config.mts`, `test/setup.ts`, `test/test_smoke.test.ts`
 
 **Interfaces:**
-- Produces: 脚本 `"test": "vitest run"`、`"test:coverage": "vitest run --coverage"`；`vitest.config.ts` 的 `test.include = ["**/test_*.test.{ts,tsx}"]`，`coverage.include = ["lib/**", "components/**"]`（阈值在 Task 24 加）。
+- Produces: 脚本 `"test": "vitest run"`、`"test:coverage": "vitest run --coverage"`；`vitest.config.mts` 的 `test.include = ["**/test_*.test.{ts,tsx}"]`，`coverage.include = ["lib/**", "components/**"]`（阈值在 Task 24 加）。
 
 - [ ] **Step 1: 安装测试依赖**
 
-Run: `npm.cmd install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom @testing-library/jest-dom vite-tsconfig-paths @vitest/coverage-v8`
+Run: `npm.cmd install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom @testing-library/jest-dom @vitest/coverage-v8`（同时把 `@types/node` 升到 `^22`：vitest 5 的 peer 要求，且与 Node 22 运行时一致；不使用 `vite-tsconfig-paths` 插件）
 - [ ] **Step 2: 写 `test/test_smoke.test.ts`**
 
 ```ts
 import { expect, test } from "vitest";
 test("smoke", () => { expect(1 + 1).toBe(2); });
 ```
-- [ ] **Step 3: 写 `vitest.config.ts`**（按 Next 16 `vitest.md`：`plugins: [tsconfigPaths(), react()]`，`environment: "jsdom"`，`setupFiles: ["./test/setup.ts"]`，`exclude` 含 `node_modules/** .next/** out/** .superpowers/** coverage/**`）；`test/setup.ts` 仅 `import "@testing-library/jest-dom/vitest";`
+- [ ] **Step 3: 写 `vitest.config.mts`**（Next 16 `vitest.md` 的文件名；`plugins: [react()]`，`resolve: { tsconfigPaths: true }`——用 Vite 原生能力解析 `@/` 别名，不要引入插件；`environment: "jsdom"`，`setupFiles: ["./test/setup.ts"]`，`exclude` 含 `node_modules/** .next/** out/** .superpowers/** coverage/**`）；`test/setup.ts` 仅 `import "@testing-library/jest-dom/vitest";`
 - [ ] **Step 4: 加 scripts 并运行**
 
 Run: `npm.cmd test`
@@ -568,7 +568,7 @@ startxref
 ### Task 24: 覆盖率阈值与全量验证
 
 **Files:**
-- Modify: `vitest.config.ts`（`coverage.thresholds = { lines: 80 }`）
+- Modify: `vitest.config.mts`（`coverage.thresholds = { lines: 80 }`）
 
 - [ ] **Step 1: 加阈值，运行** `npm.cmd run test:coverage` — Expected: 全部通过且 `lines` ≥ 80%；不足则补测试（优先 `lib/` 与带分支的组件）
 - [ ] **Step 2: 全量验证**：`npm.cmd run lint`、`npm.cmd test`、`npm.cmd run build`、`npm.cmd run check:links` 全绿
