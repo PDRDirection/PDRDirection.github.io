@@ -326,6 +326,7 @@ startxref
 
 **Files:**
 - Create: `lib/theme.ts`, `components/layout/ThemeToggle.tsx`（client）
+- Modify: `app/globals.css`（仅两处：`:root` 加 `color-scheme: light`，`.dark` 加 `color-scheme: dark`——让滚动条与表单控件在深色模式下跟着变暗；不要改动其它内容）
 - Test: `lib/test_theme.test.ts`, `components/layout/test_theme-toggle.test.tsx`
 
 **Interfaces:**
