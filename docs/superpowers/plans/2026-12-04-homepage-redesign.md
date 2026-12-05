@@ -266,7 +266,7 @@ startxref
 **Interfaces:**
 - 教程 `build-homepage-with-nextjs.mdx`：`type: tutorial`、`category: tech`、`tags: [Next.js, Tailwind]`、`date: 2026-11-20`、`cover: /images/guides/cover-homepage.svg`、`resources: [{ label: "项目模板.zip", href: "/downloads/cmake-template.zip", size: "2 KB" }]`、`related: [cmake-project-template]`；正文含二级/三级标题、表格、代码块、一张图片。
 - 资源 `cmake-project-template.mdx`：`type: resource`、`category: tech`、`license: MIT`、`downloads` 含本地 zip 与 `external: true` 的 `https://github.com/` 链接、`related: [build-homepage-with-nextjs]`。
-- 教程 `hand-drip-coffee-basics.mdx`：`type: tutorial`、`category: life`、`tags: [咖啡]`、`date: 2026-09-05`；正文可较短（三个二级标题 + 一个列表）。其标签与 `hobbies.ts` 中"手冲咖啡"的 `guideTag` 一致，用来验证爱好页 → 攻略列表的联动不是空状态。
+- 教程 `hand-drip-coffee-basics.mdx`：`type: tutorial`、`category: life`、`tags: [咖啡]`、`date: 2026-09-05`；正文可较短（三个二级标题 + 一个列表）。其标签与 `hobbies.ts` 中"手冲咖啡"的 `guideTag` 一致，用来验证爱好页 → 攻略列表的联动不是空状态。同时把 `hobbies.ts` 中"摄影"一项的 `guideTag` 去掉（保留 `emoji`），保证示例站点上每个 `guideTag` 都至少对应一篇已发布的攻略。
 - `draft-example.mdx`：`draft: true`。
 
 - [ ] **Step 1: 写失败测试 `content/test_guides_integrity.test.ts`**：`test_all_guides_pass_validation`（`loadAllGuides({ includeDrafts: true })` 不抛错且返回 5 篇）、`test_each_guide_has_body_and_headings`、`test_tutorial_has_resources_and_resource_has_downloads`、`test_local_download_files_exist_in_public`
