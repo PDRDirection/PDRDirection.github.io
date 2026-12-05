@@ -187,7 +187,7 @@ endobj
 <</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>
 endobj
 4 0 obj
-<</Length 48>>stream
+<</Length 49>>stream
 BT /F1 20 Tf 72 770 Td (Placeholder resume) Tj ET
 endstream
 endobj
@@ -200,12 +200,12 @@ xref
 0000000009 00000 n 
 0000000054 00000 n 
 0000000105 00000 n 
-0000000218 00000 n 
+0000000217 00000 n 
 0000000313 00000 n 
 trailer
 <</Root 1 0 R/Size 6>>
 startxref
-377
+376
 %%EOF
 ```
 - [ ] **Step 4: 确认通过；`npm.cmd run build` 成功**
@@ -260,15 +260,16 @@ startxref
 ### Task 8: 示例攻略与资源文件
 
 **Files:**
-- Create: `content/guides/build-homepage-with-nextjs.mdx`（教程）、`content/guides/python-env-survival.mdx`（教程）、`content/guides/cmake-project-template.mdx`（资源）、`content/guides/draft-example.mdx`（草稿）、`public/downloads/cmake-template.zip`、`public/downloads/cmake-template/README.md`、`public/images/guides/cover-homepage.svg`、`public/images/guides/cover-python.svg`
+- Create: `content/guides/build-homepage-with-nextjs.mdx`（教程）、`content/guides/python-env-survival.mdx`（教程）、`content/guides/hand-drip-coffee-basics.mdx`（教程，生活类）、`content/guides/cmake-project-template.mdx`（资源）、`content/guides/draft-example.mdx`（草稿）、`public/downloads/cmake-template.zip`、`public/downloads/cmake-template/README.md`、`public/images/guides/cover-homepage.svg`、`public/images/guides/cover-python.svg`
 - Test: `content/test_guides_integrity.test.ts`
 
 **Interfaces:**
 - 教程 `build-homepage-with-nextjs.mdx`：`type: tutorial`、`category: tech`、`tags: [Next.js, Tailwind]`、`date: 2026-11-20`、`cover: /images/guides/cover-homepage.svg`、`resources: [{ label: "项目模板.zip", href: "/downloads/cmake-template.zip", size: "2 KB" }]`、`related: [cmake-project-template]`；正文含二级/三级标题、表格、代码块、一张图片。
 - 资源 `cmake-project-template.mdx`：`type: resource`、`category: tech`、`license: MIT`、`downloads` 含本地 zip 与 `external: true` 的 `https://github.com/` 链接、`related: [build-homepage-with-nextjs]`。
+- 教程 `hand-drip-coffee-basics.mdx`：`type: tutorial`、`category: life`、`tags: [咖啡]`、`date: 2026-09-05`；正文可较短（三个二级标题 + 一个列表）。其标签与 `hobbies.ts` 中"手冲咖啡"的 `guideTag` 一致，用来验证爱好页 → 攻略列表的联动不是空状态。
 - `draft-example.mdx`：`draft: true`。
 
-- [ ] **Step 1: 写失败测试 `content/test_guides_integrity.test.ts`**：`test_all_guides_pass_validation`（`loadAllGuides({ includeDrafts: true })` 不抛错且返回 4 篇）、`test_each_guide_has_body_and_headings`、`test_tutorial_has_resources_and_resource_has_downloads`、`test_local_download_files_exist_in_public`
+- [ ] **Step 1: 写失败测试 `content/test_guides_integrity.test.ts`**：`test_all_guides_pass_validation`（`loadAllGuides({ includeDrafts: true })` 不抛错且返回 5 篇）、`test_each_guide_has_body_and_headings`、`test_tutorial_has_resources_and_resource_has_downloads`、`test_local_download_files_exist_in_public`
 - [ ] **Step 2: 确认失败** — `npm.cmd test content`
 - [ ] **Step 3: 创建 MDX 与图片**；生成 zip：`Compress-Archive -Path public/downloads/cmake-template/README.md -DestinationPath public/downloads/cmake-template.zip`
 - [ ] **Step 4: 确认通过；`npm.cmd run build` 成功**
@@ -384,7 +385,7 @@ startxref
 - Test: `components/home/test_hero-about-skills.test.tsx`
 
 **Interfaces:**
-- `Hero({ profile: Profile })` — 眉标 = `profile.title`（等宽、`text-accent`）；唯一 `<h1>` = `profile.headline`；导语；`Button` 下载简历（primary）+ 看看我的攻略（secondary，`/guides`）；`profile.avatar` 为空串或 undefined 时不渲染 `<img>`。
+- `Hero({ profile: Profile })` — 眉标 = `profile.title`（等宽、`text-accent`）；唯一 `<h1>` = `profile.headline`（它用 `\n` 分成 2–3 行，按换行拆分后用 `<br>` 渲染）；导语；`Button` 下载简历（primary）+ 看看我的攻略（secondary，`/guides`）；`profile.avatar` 为空串或 undefined 时不渲染 `<img>`。
 - `About({ profile: Profile })` — `SectionHeader id 通过 titleId="about-title"`、`id="about"`；段落；`stats` 非空才渲染数据行。
 - `Skills({ groups: SkillGroup[] })` — `id="skills"`；每组一个组名 + `Tag` 列表。
 
