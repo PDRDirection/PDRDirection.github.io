@@ -1,0 +1,12 @@
+# 统一行尾：仓库内与工作区都用 LF，不受各机器 core.autocrlf 设置影响
+* text=auto eol=lf
+
+# 二进制文件不做行尾转换，否则 PDF 的交叉引用表等会被破坏
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.zip binary
