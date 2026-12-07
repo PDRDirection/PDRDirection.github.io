@@ -16,8 +16,6 @@ const CTX = {
   publicFileExists: (path: string) => path === "/downloads/ok.zip",
 };
 
-const SET_CTX = { publicFileExists: CTX.publicFileExists };
-
 /** 一篇合法的教程 frontmatter；各用例在它的基础上改坏一个字段 */
 function tutorial(overrides: Record<string, unknown> = {}) {
   return {
@@ -325,7 +323,7 @@ describe("单篇攻略的 frontmatter", () => {
 describe("整个攻略集合", () => {
   test("test_valid_set_returns_no_errors", () => {
     const guides = [publishedGuide("a", ["b"]), publishedGuide("b", ["a"])];
-    expect(validateGuideSet(guides, ["a.mdx", "b.mdx"], SET_CTX)).toEqual([]);
+    expect(validateGuideSet(guides, ["a.mdx", "b.mdx"])).toEqual([]);
   });
 
   test("test_duplicate_slugs_are_rejected", () => {
@@ -335,7 +333,7 @@ describe("整个攻略集合", () => {
       publishedGuide("x"),
     ];
     const names = ["a.mdx", "b.mdx", "c.mdx"];
-    expect(validateGuideSet(guides, names, SET_CTX)).toEqual([
+    expect(validateGuideSet(guides, names)).toEqual([
       'c.mdx: slug "x" 与另一篇攻略重复',
     ]);
   });
@@ -346,7 +344,7 @@ describe("整个攻略集合", () => {
       publishedGuide("b"),
     ];
     const names = ["a.mdx", "b.mdx"];
-    expect(validateGuideSet(guides, names, SET_CTX)).toEqual([
+    expect(validateGuideSet(guides, names)).toEqual([
       'a.mdx: related 引用了不存在的攻略 "ghost"',
       "a.mdx: related 不能指向自己",
     ]);

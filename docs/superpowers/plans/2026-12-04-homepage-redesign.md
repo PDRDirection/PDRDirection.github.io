@@ -220,8 +220,7 @@ startxref
 **Interfaces:**
 - `export interface GuideValidationContext { fileName: string; categorySlugs: ReadonlySet<string>; publicFileExists: (publicPath: string) => boolean }`
 - `export function validateGuideFrontmatter(input: unknown, ctx: GuideValidationContext): string[]` — 返回错误信息数组，合法则 `[]`；每条形如 `build-homepage.mdx: 缺少必填字段 "title"`（中文）。
-- `export interface GuideSetContext { publicFileExists: (publicPath: string) => boolean }`
-- `export function validateGuideSet(guides: GuideFrontmatter[], ctx: GuideSetContext): string[]` — 跨文件规则（slug 唯一；`related` 的 slug 必须存在；`related` 不能指向自己）。
+- `export function validateGuideSet(guides: GuideFrontmatter[], fileNames: string[]): string[]` — 跨文件规则（slug 唯一；`related` 的 slug 必须存在；`related` 不能指向自己）。`fileNames` 与 `guides` 同下标对应，用于错误信息；不需要 `publicFileExists`，所以没有上下文参数。
 - `export class ContentValidationError extends Error { readonly errors: readonly string[] }`
 - 规则：必填 `title/type/category/tags/date/summary`；`type ∈ {tutorial, resource}`；日期匹配 `^\d{4}-\d{2}-\d{2}$` 且是真实日期；`category` 必须精确命中 `categorySlugs`；`cover` 与 `Download.href` 以 `/` 开头时文件必须存在于 `public/`；`type === "resource"` 必须至少有 1 个 `downloads`；`external` 与 `size` 为可选。
 
@@ -235,6 +234,7 @@ startxref
 
 **Files:**
 - Create: `lib/guides/reading-time.ts`, `lib/guides/headings.ts`, `lib/guides/loader.ts`, `content/guides/categories.ts`
+- Modify: `package.json`、`package-lock.json`（新增直接依赖 `js-yaml`，安装命令 `npm.cmd install js-yaml`）
 - Test: `lib/guides/test_reading-time.test.ts`, `lib/guides/test_headings.test.ts`, `lib/guides/test_loader.test.ts`
 
 **Interfaces:**
@@ -242,7 +242,7 @@ startxref
 - `extractHeadings(markdown: string): Promise<GuideHeading[]>` — 用 `unified().use(remarkParse).use(remarkMdx)` 解析 mdast，取深度 2/3；`id` 用 `github-slugger`（与 `rehype-slug` 一致，重名标题得到 `-1` 后缀）。
 - `content/guides/categories.ts`：`export const guideCategories: GuideCategory[] = [{ slug: "tech", name: "技术" }, { slug: "study", name: "学习" }, { slug: "life", name: "生活" }]`。
 - `export interface LoadGuidesOptions { includeDrafts?: boolean; guidesDir?: string; publicDir?: string }`（默认 `includeDrafts = process.env.NODE_ENV === "development"`，目录默认 `content/guides`、`public`）
-- `export async function loadAllGuides(options?: LoadGuidesOptions): Promise<GuideRecord[]>` — 读取 `*.mdx` → `gray-matter` 解析 → slug 派生（`frontmatter.slug ?? 文件名`）→ 单文件校验 → 集合校验 → 任一错误则 `throw new ContentValidationError(errors)` → 计算 headings / readingMinutes / relatedGuides → 过滤草稿 → 按 `date` 倒序（同日按 slug 升序）。
+- `export async function loadAllGuides(options?: LoadGuidesOptions): Promise<GuideRecord[]>` — 读取 `*.mdx` → `gray-matter` 解析（**必须**通过 `engines.yaml` 让它使用 js-yaml 的 `CORE_SCHEMA`，使 `date` / `updated` 保持为字符串——默认 schema 会把 `2026-02-30` 悄悄解析成 3 月 2 日，校验器就抓不到无效日期；校验器会拒绝 `Date` 对象）→ slug 派生（`frontmatter.slug ?? 文件名`）→ 单文件校验 → 集合校验 `validateGuideSet(guides, fileNames)` → 任一错误则 `throw new ContentValidationError(errors)` → 计算 headings / readingMinutes / relatedGuides → 过滤草稿 → 按 `date` 倒序（同日按 slug 升序）。
 - `export async function getGuideBySlug(slug: string, options?: LoadGuidesOptions): Promise<GuideRecord | undefined>`
 - `export function getAdjacentGuides(slug: string, all: GuideMeta[]): { prev: GuideMeta | null; next: GuideMeta | null }` — 在倒序列表中 `prev` = 紧邻其前（更新的一篇），`next` = 紧邻其后（更旧的一篇）。
 - `export function toGuideMeta(record: GuideRecord): GuideMeta`

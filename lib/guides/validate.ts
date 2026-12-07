@@ -20,10 +20,6 @@ export interface GuideValidationContext {
   publicFileExists: (publicPath: string) => boolean;
 }
 
-export interface GuideSetContext {
-  publicFileExists: (publicPath: string) => boolean;
-}
-
 /** 构建期内容校验失败；errors 的每一条都指明了文件与字段，构建日志逐条输出 */
 export class ContentValidationError extends Error {
   readonly errors: readonly string[];
@@ -301,9 +297,6 @@ interface GuideEntry {
 export function validateGuideSet(
   guides: GuideFrontmatter[],
   fileNames: string[],
-  // ctx 是简报约定的接口；三条跨文件规则都不需要查询文件，所以目前用不到它
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  ctx: GuideSetContext,
 ): string[] {
   const entries = guides.map((guide, index) => ({
     fileName: fileNames[index],
