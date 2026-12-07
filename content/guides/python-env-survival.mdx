@@ -1,0 +1,45 @@
+---
+title: Python 环境求生指南
+type: tutorial
+category: tech
+tags: [Python]
+date: 2026-10-12
+summary: 系统自带 Python 永远别动——用虚拟环境把每个项目隔离开，避免把全局环境搞成下水道。
+cover: /images/guides/cover-python.svg
+resources:
+  - label: 项目模板.zip
+    href: /downloads/cmake-template.zip
+    size: 2 KB
+---
+
+## 为什么要虚拟环境
+
+全局环境里装满依赖就像把所有工具扔进一个抽屉：
+某个项目要 `numpy 1.x`，另一个要 `numpy 2.x`，谁也动不了。
+
+## 创建与激活
+
+```bash
+# 创建（用 venv，标准库自带，不装任何东西）
+python -m venv .venv
+
+# 激活（Windows PowerShell）
+.venv\Scripts\Activate.ps1
+
+# 激活（Linux / macOS）
+source .venv/bin/activate
+```
+
+### 常见坑
+
+- PowerShell 拦截激活脚本：执行一次 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+- 装包永远用 `python -m pip install`，避免 `pip` 指到别的解释器
+
+## 依赖固定
+
+```bash
+python -m pip freeze > requirements.txt
+python -m pip install -r requirements.txt
+```
+
+![环境隔离示意](/images/guides/cover-python.svg)

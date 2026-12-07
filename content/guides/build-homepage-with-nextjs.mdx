@@ -1,0 +1,62 @@
+---
+title: 用 Next.js 静态导出搭建个人主页
+type: tutorial
+category: tech
+tags: [Next.js, Tailwind]
+date: 2026-11-20
+summary: 从零开始把一个 Next.js 站点导出成纯静态文件，不买服务器也能拥有自己的主页。
+cover: /images/guides/cover-homepage.svg
+resources:
+  - label: 项目模板.zip
+    href: /downloads/cmake-template.zip
+    size: 2 KB
+related: [cmake-project-template]
+---
+
+## 为什么选静态导出
+
+个人主页没有后台逻辑，静态导出（`output: "export"`）是最省心的方案：
+
+| 方案 | 成本 | 可控性 |
+| --- | --- | --- |
+| 静态导出 + 免费托管 | 0 元 | 高 |
+| 传统服务器 | 每月几十元起 | 高 |
+| 动态部署平台 | 免费额度有限 | 中 |
+
+## 初始化项目
+
+```bash
+npx create-next-app@latest my-homepage
+cd my-homepage
+```
+
+在 `next.config.ts` 里开启静态导出：
+
+```ts
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  output: "export",
+};
+
+export default nextConfig;
+```
+
+### 关键约束
+
+静态导出下没有 Node 运行时，所以：
+
+- 不能用 `next/image` 的默认优化（改设 `unoptimized: true`）
+- 数据必须在构建期全部就绪
+
+## 内容与代码分离
+
+把文案、链接、颜色全部放进 `content/` 目录的配置文件，组件只管渲染。
+这样改一个字不需要动组件代码，测试也能覆盖到数据本身。
+
+## 部署
+
+`npm run build` 产物在 `out/` 目录，任何静态托管都能直接用——
+GitHub Pages、Vercel、对象存储 + CDN 都可以。
+
+![首页布局示意](/images/guides/cover-homepage.svg)
