@@ -26,8 +26,9 @@ describe("示例攻略完整性", () => {
     const resources = guides.filter((g) => g.type === "resource");
     expect(tutorials.length).toBeGreaterThanOrEqual(3);
     expect(resources.length).toBeGreaterThanOrEqual(1);
-    // 技术类教程提供配套资源；生活类（如咖啡）没有资源是正常情况
-    for (const t of tutorials.filter((g) => g.category === "tech")) {
+    // 技术类教程提供配套资源；生活类（如咖啡）与草稿不在此要求内
+    const techTutorials = tutorials.filter((g) => g.category === "tech" && g.draft !== true);
+    for (const t of techTutorials) {
       expect(t.resources ?? []).not.toHaveLength(0);
     }
     for (const r of resources) expect(r.downloads ?? []).not.toHaveLength(0);
@@ -56,7 +57,7 @@ describe("示例攻略完整性", () => {
     for (const hobby of hobbies) {
       if (!hobby.guideTag) continue;
       const matches = guides.filter(
-        (g) => !g.draft && g.tags.includes(hobby.guideTag as string),
+        (g) => g.draft !== true && g.tags.includes(hobby.guideTag as string),
       );
       expect(matches.length, `爱好「${hobby.name}」的 guideTag "${hobby.guideTag}" 没有对应攻略`).toBeGreaterThan(0);
     }

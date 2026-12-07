@@ -195,6 +195,8 @@ export interface GuideRecord extends GuideMeta {
   downloads?: Download[];
   related?: string[];
   license?: string;
+  /** 草稿标记：true 时生产构建排除（由 frontmatter 透传，列表页不展示） */
+  draft?: boolean;
   /** related 指向的那些攻略的元信息 */
   relatedGuides: GuideMeta[];
 }
