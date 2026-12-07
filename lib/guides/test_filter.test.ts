@@ -49,7 +49,7 @@ describe("筛选纯函数", () => {
   });
 
   test("test_buildFilterQuery_round_trips", () => {
-    const criteria = { type: "tutorial", category: "tech", tag: "Next.js" };
+    const criteria = { type: "tutorial", category: "tech", tag: "Next.js" } as const;
     const query = buildFilterQuery(criteria);
     expect(query).toBe("?type=tutorial&category=tech&tag=Next.js");
     // 再解析回来应得到同样的条件
@@ -61,7 +61,6 @@ describe("筛选纯函数", () => {
     // type 为 "all" 时省略该参数
     expect(buildFilterQuery({ type: "all", category: "tech", tag: "" })).toBe("?category=tech");
   });
-
   test("test_parse_empty_and_garbage_search", () => {
     expect(parseFilterCriteria("")).toEqual(EMPTY_FILTER);
     expect(parseFilterCriteria("???")).toEqual(EMPTY_FILTER);
