@@ -3,10 +3,12 @@ import { render, screen } from "@testing-library/react";
 import { createMdxComponents } from "./index";
 import type { MDXComponents } from "mdx/types";
 
-/** createMdxComponents 返回的映射表直接当 JSX 工厂用（模拟 MDX 渲染路径） */
-const components = createMdxComponents() as Required<
-  Pick<MDXComponents, "a" | "img" | "code">
-> & Record<string, React.ComponentType<{ children?: React.ReactNode }>>;
+/** createMdxComponents 返回的映射表直接当 JSX 工厂用（模拟 MDX 渲染路径）；
+ *  MDXComponents 的值是宽松类型，这里断言成可渲染的组件表 */
+const components = createMdxComponents() as unknown as Record<
+  string,
+  React.ComponentType<Record<string, unknown>>
+>;
 
 describe("MDX 排版组件", () => {
   test("test_mdx_link_marks_external", () => {
