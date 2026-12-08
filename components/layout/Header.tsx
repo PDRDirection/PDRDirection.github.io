@@ -1,4 +1,5 @@
 import type { SiteConfig, Profile } from "@/content/types";
+import Link from "next/link";
 import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 import { Container } from "@/components/ui/Container";
@@ -11,9 +12,9 @@ export function Header({ site, profile }: { site: SiteConfig; profile: Profile }
   return (
     <header id="top" className="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur">
       <Container className="flex items-center justify-between gap-4 py-3">
-        <a href="/" className="focus-ring rounded-lg font-heading font-extrabold">
+        <Link href="/" className="focus-ring rounded-lg font-heading font-extrabold">
           {profile.name}
-        </a>
+        </Link>
 
         <nav aria-label="主导航" className="hidden md:block">
           <ul className="flex items-center gap-6">

@@ -21,12 +21,12 @@ const OPTIONS: Array<{ value: ThemePreference; label: string }> = [
 ];
 
 export function ThemeToggle() {
-  const [preference, setPreference] = useState<ThemePreference | null>(null);
-
-  // 挂载后从 localStorage 恢复偏好（SSR 阶段统一渲染"未选中"，避免水合不一致）
-  useEffect(() => {
-    setPreference(readThemePreference(window.localStorage));
-  }, []);
+  // 挂载后从 localStorage 恢复偏好（SSR 阶段统一渲染"未选中"，避免水合不一致）。
+  // 不在 effect 里同步 setState（React 19 lint 禁止级联渲染）：改用 useState 的
+  // lazy initializer + 客户端组件仅在浏览器执行，SSR 时统一走 null 分支。
+  const [preference, setPreference] = useState<ThemePreference | null>(() =>
+    typeof window === "undefined" ? null : readThemePreference(window.localStorage),
+  );
 
   // 偏好变化 → 解析实际主题并应用 + 持久化
   useEffect(() => {
