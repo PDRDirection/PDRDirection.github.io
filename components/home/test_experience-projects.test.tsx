@@ -36,8 +36,9 @@ describe("Experience 组件", () => {
 
   test("test_experience_renders_timeline_and_education", () => {
     render(<Experience items={jobs} education={education} />);
-    expect(screen.getByText("甲公司")).toBeInTheDocument();
-    expect(screen.getByText("高级工程师")).toBeInTheDocument();
+    // h3 渲染为 "{role} · {company}"，文本节点被拆分，用正则匹配整行
+    expect(screen.getByText(/甲公司/)).toBeInTheDocument();
+    expect(screen.getByText(/高级工程师/)).toBeInTheDocument();
     expect(screen.getByText("负责平台架构")).toBeInTheDocument();
     expect(screen.getByText("某大学")).toBeInTheDocument();
     expect(screen.getByText("计算机科学学士")).toBeInTheDocument();
