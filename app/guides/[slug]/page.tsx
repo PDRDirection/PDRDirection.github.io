@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
@@ -54,9 +55,9 @@ export default async function GuideDetailPage({ params }: PageProps) {
   return (
     <main id="main" className="py-10 md:py-16">
       <Container>
-        <a href="/guides" className="focus-ring rounded-lg text-sm text-accent hover:underline">
+        <Link href="/guides" className="focus-ring rounded-lg text-sm text-accent hover:underline">
           ← 返回攻略列表
-        </a>
+        </Link>
         <div className="mt-4">
           <Breadcrumb
             items={[
