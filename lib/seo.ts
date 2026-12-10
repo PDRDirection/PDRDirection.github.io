@@ -1,3 +1,4 @@
+import type { MetadataRoute } from "next";
 import type { SiteConfig, Profile, GuideMeta } from "@/content/types";
 
 /**
@@ -34,4 +35,31 @@ export function articleJsonLd(
   };
   if (guide.updated) jsonLd.dateModified = guide.updated;
   return jsonLd;
+}
+
+/**
+ * sitemap 条目：静态路由 + 每篇攻略。
+ * lastModified 取攻略 date——让搜索引擎知道攻略的更新节奏。
+ */
+export function buildSitemapEntries(site: SiteConfig, guides: GuideMeta[]): MetadataRoute.Sitemap {
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: `${site.url}/`, changeFrequency: "monthly", priority: 1 },
+    { url: `${site.url}/guides`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${site.url}/hobbies`, changeFrequency: "monthly", priority: 0.5 },
+  ];
+  const guideRoutes: MetadataRoute.Sitemap = guides.map((guide) => ({
+    url: `${site.url}/guides/${guide.slug}`,
+    lastModified: new Date(guide.date),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+  return [...staticRoutes, ...guideRoutes];
+}
+
+/** robots：允许全部抓取 + 指向 sitemap */
+export function buildRobotsRules(site: SiteConfig): MetadataRoute.Robots {
+  return {
+    rules: [{ userAgent: "*", allow: "/" }],
+    sitemap: `${site.url}/sitemap.xml`,
+  };
 }

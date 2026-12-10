@@ -6,7 +6,9 @@ import hobbies from "@/content/hobbies";
 
 export const metadata: Metadata = {
   title: site.hobbiesHeading,
+  description: site.hobbiesIntro,
   alternates: { canonical: "/hobbies" },
+  openGraph: { type: "website" },
 };
 
 export default function HobbiesPage() {

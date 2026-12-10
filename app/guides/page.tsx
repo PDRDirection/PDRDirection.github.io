@@ -8,7 +8,9 @@ import site from "@/content/site";
 // 页面标题只写板块名；站点名由根布局的 title.template 统一追加
 export const metadata: Metadata = {
   title: site.guidesHeading,
+  description: site.guidesIntro,
   alternates: { canonical: "/guides" },
+  openGraph: { type: "website" },
 };
 
 export default async function GuidesPage() {
