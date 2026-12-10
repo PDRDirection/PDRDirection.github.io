@@ -183,6 +183,8 @@ export interface GuideMeta {
   readingMinutes: number;
   /** 资源类攻略的文件大小汇总；教程没有 */
   downloadSize?: string;
+  /** 资源的授权协议（详情页元信息行展示） */
+  license?: string;
 }
 
 /** 一篇完整的攻略：元信息 + 正文 + 目录 + 关联信息 */
