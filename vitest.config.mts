@@ -12,6 +12,8 @@ export default defineConfig({
     exclude: ["node_modules/**", ".next/**", "out/**", ".superpowers/**", "coverage/**"],
     coverage: {
       include: ["lib/**", "components/**"],
+      // Task 24：lib 与 components 行覆盖率 ≥ 80%（质量门槛，CI 一起把守）
+      thresholds: { lines: 80 },
     },
   },
 });

@@ -38,6 +38,27 @@ describe("MDX 排版组件", () => {
     expect(code.className).toContain("rounded");
   });
 
+  test("block_elements_render_with_typography", () => {
+    render(<components.blockquote>引用块</components.blockquote>);
+    expect(screen.getByText("引用块")).toBeInTheDocument();
+    render(<components.table><tbody /></components.table>);
+    render(<components.th>表头</components.th>);
+    expect(screen.getByText("表头")).toBeInTheDocument();
+    render(<components.td>单元格</components.td>);
+    expect(screen.getByText("单元格")).toBeInTheDocument();
+    render(<components.ul><li>a</li></components.ul>);
+    render(<components.ol><li>1</li></components.ol>);
+    render(<components.hr />);
+    render(<components.p>正文段</components.p>);
+    expect(screen.getByText("正文段")).toBeInTheDocument();
+  });
+
+  test("h3_also_renders_anchor", () => {
+    const H3 = components.h3 as React.ComponentType<{ children: string }>;
+    render(<H3>子节</H3>);
+    expect(screen.getByText("#").getAttribute("href")).toMatch(/^#/);
+  });
+
   test("h2_renders_anchor_link", () => {
     const H2 = components.h2 as React.ComponentType<{ children: string }>;
     render(<H2>准备</H2>);
