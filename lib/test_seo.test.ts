@@ -26,10 +26,10 @@ describe("buildSitemapEntries", () => {
   test("test_sitemap_contains_static_routes_and_guides", () => {
     const entries = buildSitemapEntries(site, guideMetas);
     const urls = entries.map((entry) => entry.url);
-    expect(urls).toContain("https://example.com/");
-    expect(urls).toContain("https://example.com/guides");
-    expect(urls).toContain("https://example.com/hobbies");
-    expect(urls).toContain("https://example.com/guides/build-homepage-with-nextjs");
+    expect(urls).toContain(`${site.url}/`);
+    expect(urls).toContain(`${site.url}/guides`);
+    expect(urls).toContain(`${site.url}/hobbies`);
+    expect(urls).toContain(`${site.url}/guides/build-homepage-with-nextjs`);
     // 攻略页带 lastModified（取攻略日期）
     const guideEntry = entries.find((e) => e.url.endsWith("build-homepage-with-nextjs"));
     expect(guideEntry?.lastModified).toBeDefined();
@@ -39,7 +39,7 @@ describe("buildSitemapEntries", () => {
 describe("buildRobotsRules", () => {
   test("test_robots_points_to_sitemap", () => {
     const robots = buildRobotsRules(site);
-    expect(robots.sitemap).toBe("https://example.com/sitemap.xml");
+    expect(robots.sitemap).toBe(`${site.url}/sitemap.xml`);
     // 允许全部抓取、无 disallow
     expect(robots.rules).toEqual(
       expect.arrayContaining([expect.objectContaining({ allow: "/" })]),

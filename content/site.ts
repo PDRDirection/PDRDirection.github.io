@@ -5,8 +5,8 @@ const site: SiteConfig = {
   title: "林川 · 个人主页",
   description:
     "软件开发工程师林川的个人主页：工作与项目经历、技术教程与实用资源，以及工作之外的爱好。",
-  // 占位地址：部署后替换为站点的正式地址（须与实际访问的域名一致）
-  url: "https://example.com",
+  // 站点正式地址（用于 canonical / sitemap / OG）
+  url: "https://pdrdirection.github.io",
   locale: "zh-CN",
   nav: [
     { label: "关于", href: "#about" },
