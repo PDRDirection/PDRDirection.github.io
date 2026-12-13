@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ⚠️ 示例数据，请替换为你的真实头像 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-labelledby="avatar-title">
+  <title id="avatar-title">示例头像：林川</title>
+  <circle cx="60" cy="60" r="60" fill="#1d4ed8"/>
+  <text x="60" y="77" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="48" font-weight="700" fill="#ffffff">LC</text>
+</svg>
