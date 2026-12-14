@@ -9,14 +9,17 @@ import type { Experience as ExperienceItem, Education } from "@/content/types";
 export function Experience({
   items,
   education,
+  title = "工作经历",
 }: {
   items: ExperienceItem[];
   education: Education[];
+  /** 板块标题来自 content/site.ts，避免把文案写死在组件里 */
+  title?: string;
 }) {
   return (
     <section id="experience" className="border-t border-border py-16 md:py-24">
       <Container>
-        <SectionHeader label="Experience" title="工作经历" titleId="experience-title" />
+        <SectionHeader label="Experience" title={title} titleId="experience-title" />
         <ol className="mt-8 space-y-10">
           {items.map((job) => (
             // 竖向时间线：每个节点一条竖线，视觉上串成履历

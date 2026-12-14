@@ -21,6 +21,8 @@ export interface SiteConfig {
   guidesIntro: string;
   hobbiesHeading: string;
   hobbiesIntro: string;
+  /** 首页经历板块标题；内容里也可能全是项目经历，所以不叫「工作经历」 */
+  experienceHeading?: string;
   contactHeading: string;
 }
 

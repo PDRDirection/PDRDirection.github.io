@@ -3,13 +3,20 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import type { Hobby } from "@/content/types";
 
 /** 首页爱好预告：最多 4 张卡片，入口去 /hobbies */
-export function HobbyTeaser({ hobbies }: { hobbies: Hobby[] }) {
+export function HobbyTeaser({
+  hobbies,
+  title = "工作之外",
+}: {
+  hobbies: Hobby[];
+  /** 板块标题来自 content/site.ts 的 hobbiesHeading */
+  title?: string;
+}) {
   return (
     <section id="hobbies" className="border-t border-border py-16 md:py-24">
       <Container>
         <SectionHeader
           label="Hobbies"
-          title="工作之外"
+          title={title}
           titleId="hobbies-title"
           action={{ href: "/hobbies", label: "查看全部" }}
         />

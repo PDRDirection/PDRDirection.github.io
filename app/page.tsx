@@ -24,10 +24,14 @@ export default async function Home() {
       <Hero profile={profile} />
       <About profile={profile} />
       <Skills groups={skillGroups} />
-      <Experience items={experiences} education={educations} />
+      <Experience
+        items={experiences}
+        education={educations}
+        title={site.experienceHeading ?? "项目经历"}
+      />
       <Projects items={projects} />
-      <LatestGuides guides={guides.slice(0, 3)} />
-      <HobbyTeaser hobbies={hobbies} />
+      <LatestGuides guides={guides.slice(0, 3)} title={site.guidesHeading} />
+      <HobbyTeaser hobbies={hobbies} title={site.hobbiesHeading} />
       <Contact site={site} profile={profile} />
       {/* Person 结构化数据：首屏身份信息一并发给搜索引擎 */}
       <script

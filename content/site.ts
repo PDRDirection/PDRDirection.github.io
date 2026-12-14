@@ -19,6 +19,7 @@ const site: SiteConfig = {
   guidesIntro: "把自己真正踩过的坑写下来——没亲手验证过的东西，这里不写。",
   hobbiesHeading: "正在补的功课",
   hobbiesIntro: "不比别人聪明，就把缺的那几块一块一块补上。",
+  experienceHeading: "项目经历",
   contactHeading: "有活要人干？先聊聊。",
 };
 
