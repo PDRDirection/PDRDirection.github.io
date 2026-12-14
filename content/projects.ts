@@ -1,34 +1,36 @@
-// ⚠️ 示例数据，请替换为你的真实资料
 import type { Project } from "./types";
 
 const projects: Project[] = [
   {
-    name: "命令行笔记工具",
+    name: "企业人事管理系统",
     description:
-      "在终端里管理 Markdown 笔记的命令行工具，支持标签、全文搜索与自动提交到 Git 仓库。",
-    tech: ["Python", "SQLite", "Click"],
+      "覆盖部门、员工、考勤、薪资、请假的企业内部系统。Spring Boot 分层后端 + 原生前端管理台，140 个自动化测试，附启动与验收文档。",
+    tech: ["Spring Boot 3", "MyBatis", "MySQL", "JWT", "原生 HTML/CSS/JS"],
     links: [
-      { label: "源码", href: "https://github.com/yourname/notes-cli" },
       {
-        label: "使用说明",
-        href: "https://github.com/yourname/notes-cli#readme",
+        label: "源码",
+        href: "https://github.com/PDRDirection/PersonnelManagementSystem",
+      },
+      {
+        label: "README",
+        href: "https://github.com/PDRDirection/PersonnelManagementSystem/blob/main/README.md",
       },
     ],
     featured: true,
   },
   {
-    name: "个人主页",
+    name: "个人主页（本站）",
     description:
-      "你正在看的这个网站：静态生成、支持深色模式，把简历、攻略与资源收纳在一处。",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
-    links: [{ label: "源码", href: "https://github.com/yourname/homepage" }],
-  },
-  {
-    name: "轻量日志采集代理",
-    description:
-      "资源占用很低的日志采集代理，单机每秒可处理 10 万条日志，支持断点续传。",
-    tech: ["C++", "CMake", "Protobuf"],
-    links: [{ label: "源码", href: "https://github.com/yourname/loglite" }],
+      "你正在看的这个站点：Next.js 静态导出、内容与代码分离、构建期校验 SEO 与死链，部署在 GitHub Pages。",
+    tech: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Vitest"],
+    links: [
+      {
+        label: "源码",
+        href: "https://github.com/PDRDirection/PDRDirection.github.io",
+      },
+      { label: "线上", href: "https://pdrdirection.github.io/" },
+    ],
+    cover: "/images/guides/cover-homepage.svg",
   },
 ];
 

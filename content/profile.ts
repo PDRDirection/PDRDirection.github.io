@@ -1,31 +1,26 @@
-// ⚠️ 示例数据，请替换为你的真实资料
 import type { Profile } from "./types";
 
 const profile: Profile = {
-  name: "林川",
-  avatar: "/images/avatar.svg",
-  title: "软件开发工程师 · Python / C++ / JavaScript",
+  name: "PDRDirection",
+  avatar: "/images/avatar-pdr.svg",
+  title: "前端 / 后端 / 测试 · Web 全栈方向",
   // 用 \n 分行，渲染时按行拆开显示
-  headline: "把复杂的问题拆简单，\n把简单的事情做扎实。",
+  headline: "先把事情做完，\n再把事情做好。",
   summary:
-    "你好，我是林川。平时用 Python、C++ 和 JavaScript 做工具与 Web 应用，喜欢把踩过的坑整理成别人也能看懂的攻略。",
+    "计算机应用技术专业。用 Spring Boot 和 Next.js 做过两个完整项目，从建表、写接口到页面、测试、上线都自己走了一遍。现在一边补基础，一边接小规模的开发活。",
   about: [
-    "我是一名软件开发工程师，日常主要用 Python 写工具和数据处理脚本，用 C++ 维护对性能要求高的模块，也会用 JavaScript 和 TypeScript 做 Web 前端。",
-    "我更在意把东西做扎实：先弄清楚问题的边界，再选最简单的方案，配上测试，留下文档。比起堆功能，我更愿意把一个小功能做到让人用得顺手。",
-    "工作之余，我会把值得记录的问题整理成教程和资源放到这个网站上——既是给自己的备忘，也希望恰好帮到搜索而来的你。",
+    "我学的专业是计算机应用技术。真正让我入门的是把项目从头做到尾：数据库建表、接口设计、页面渲染、自动化测试、部署上线，一条链路自己走一遍，比看十篇教程记得牢。",
+    "第一套完整系统是企业人事管理系统（Spring Boot 3 + MyBatis + MySQL + 原生前端），覆盖部门、员工、考勤、薪资、请假等模块，接口按 REST 风格分层，鉴权用 JWT。做完之后我补了 140 个自动化测试和一份能照着做的启动文档——因为我不想交付一个「只有我这台电脑能跑」的东西。",
+    "我也坦白：写代码时大量使用 AI 辅助。但每段生成的代码我都读、每个测试我都跑、每个模块为什么这么设计我都能讲清楚。工具可以提高速度，交付的责任不能外包。",
   ],
   stats: [
-    { value: "6 年", label: "开发经验" },
-    { value: "20+", label: "交付过的项目" },
-    { value: "30+", label: "写下的技术笔记" },
+    { value: "2 个", label: "完整交付的项目" },
+    { value: "140", label: "自动化测试用例" },
+    { value: "10 个", label: "REST 接口模块" },
   ],
-  email: "hello@example.com",
+  email: "1143899710@qq.com",
   resumeUrl: "/resume.pdf",
-  socials: [
-    { label: "GitHub", href: "https://github.com/yourname" },
-    { label: "知乎", href: "https://www.zhihu.com/people/yourname" },
-    { label: "掘金", href: "https://juejin.cn/user/yourname" },
-  ],
+  socials: [{ label: "GitHub", href: "https://github.com/PDRDirection" }],
 };
 
 export default profile;

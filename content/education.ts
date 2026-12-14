@@ -1,12 +1,12 @@
-// ⚠️ 示例数据，请替换为你的真实资料
 import type { Education } from "./types";
 
 const educations: Education[] = [
   {
-    school: "示例大学",
-    degree: "计算机科学与技术 · 本科",
-    period: "2016.09 – 2020.06",
-    details: "毕业设计：基于树莓派的室内空气质量监测装置。",
+    school: "计算机应用技术专业",
+    degree: "大专",
+    period: "已毕业",
+    details:
+      "在校学习编程基础、数据库原理、计算机网络与操作系统；毕业后用两个完整项目补齐工程实践：版本管理、接口设计、自动化测试与部署上线。",
   },
 ];
 

@@ -1,28 +1,31 @@
 // ⚠️ 示例数据，请替换为你的真实资料
 import type { Hobby } from "./types";
 
+// 不编爱好。这一栏如实写"正在补的功课"，对客户来说比"喜欢摄影徒步"有用。
 const hobbies: Hobby[] = [
   {
-    name: "摄影",
-    emoji: "📷",
-    description: "周末带着相机在城市里散步，喜欢拍清晨的光线和街角的细节。",
-    // 示例站点中没有"摄影"标签的攻略，所以不设 guideTag（设了会导致爱好页链接空结果）
+    name: "前端工程化",
+    emoji: "⚛️",
+    description:
+      "把 React 与 Next.js 的构建、组件划分和测试一条链路吃透，目标是能独立接手一个页面的改造。",
   },
   {
-    name: "徒步",
-    emoji: "🥾",
-    description: "每年挑两三条路线走走，最远的一次在山里待了四天。",
+    name: "后端接口设计",
+    emoji: "🧱",
+    description:
+      "在真实项目里练 REST 分层、参数校验和鉴权，尽量让接口文档可以原样交给别人用。",
   },
   {
-    name: "手冲咖啡",
-    emoji: "☕",
-    description: "早晨的一杯手冲是一天的开关，正在练习每次都冲出同一个味道。",
-    guideTag: "咖啡",
+    name: "自动化测试",
+    emoji: "🧪",
+    description:
+      "从写第一个断言开始，慢慢把「能跑起来」变成「改坏了会立刻被发现」。",
   },
   {
-    name: "阅读",
-    emoji: "📚",
-    description: "科幻小说和技术史读得最多，读完喜欢写几句摘记。",
+    name: "Git 与部署",
+    emoji: "🚀",
+    description:
+      "养成小步提交、分支隔离、CI 校验的习惯，让每一次上线都能回退。",
   },
 ];
 

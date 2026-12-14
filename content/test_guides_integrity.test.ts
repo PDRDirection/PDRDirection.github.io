@@ -1,14 +1,19 @@
 import { describe, expect, test } from "vitest";
 // @vitest-environment node
 import { loadAllGuides } from "@/lib/guides/loader";
+import { guideCategories } from "@/content/guides/categories";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-describe("示例攻略完整性", () => {
+describe("笔记内容完整性", () => {
   test("test_all_guides_pass_validation", async () => {
-    // 含草稿共 5 篇；校验器已经把任何格式问题挡在这里
+    // 数量不写死：写一篇就该通过一篇，校验器负责挡格式问题
     const guides = await loadAllGuides({ includeDrafts: true });
-    expect(guides).toHaveLength(5);
+    expect(guides.length).toBeGreaterThan(0);
+    const knownCategories = new Set(guideCategories.map((c) => c.slug));
+    for (const guide of guides) {
+      expect(knownCategories.has(guide.category), `未知分类：${guide.category}`).toBe(true);
+    }
   });
 
   test("test_each_guide_has_body_and_headings", async () => {
@@ -20,17 +25,10 @@ describe("示例攻略完整性", () => {
     }
   });
 
-  test("test_tutorial_has_resources_and_resource_has_downloads", async () => {
+  test("test_resource_guides_expose_downloads", async () => {
+    // 资源类笔记必须给出下载项，否则点进去什么也拿不到；教程的配套资源是可选的
     const guides = await loadAllGuides({ includeDrafts: true });
-    const tutorials = guides.filter((g) => g.type === "tutorial");
     const resources = guides.filter((g) => g.type === "resource");
-    expect(tutorials.length).toBeGreaterThanOrEqual(3);
-    expect(resources.length).toBeGreaterThanOrEqual(1);
-    // 技术类教程提供配套资源；生活类（如咖啡）与草稿不在此要求内
-    const techTutorials = tutorials.filter((g) => g.category === "tech" && g.draft !== true);
-    for (const t of techTutorials) {
-      expect(t.resources ?? []).not.toHaveLength(0);
-    }
     for (const r of resources) expect(r.downloads ?? []).not.toHaveLength(0);
   });
 

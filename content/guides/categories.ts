@@ -7,5 +7,4 @@ import type { GuideCategory } from "@/content/types";
 export const guideCategories: GuideCategory[] = [
   { slug: "tech", name: "技术" },
   { slug: "study", name: "学习" },
-  { slug: "life", name: "生活" },
 ];
